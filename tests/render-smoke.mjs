@@ -11,6 +11,9 @@ try{
   globalThis.location={hash:`#${route}`};
   const html=renderToString(React.createElement(App));
   if(!html.includes('main-area'))throw Error(`Missing content on ${route}`);
+  if(route==='dashboard'&&(!html.includes('Learn Tamil.')||!html.includes('Group 4 Syllabus')))throw Error('English dashboard/navigation missing');
+  if(route==='topic/grammar-3'&&(!html.includes('Explain Simply')||!html.includes('குறில்')))throw Error('Bilingual topic lesson missing');
+  if(route==='previous'&&(!html.includes('Open official paper')||!html.includes('Open final key')))throw Error('Official paper/key links missing');
  }
  console.log(`SSR render smoke: ${routes.length} routes passed`);
 }finally{await server.close()}

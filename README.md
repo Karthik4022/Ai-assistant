@@ -29,3 +29,7 @@ The unit distribution and the 2026 Group II/IIA Main task list follow official T
 ## Verification
 
 `npm test` tests structure, all-topic coverage, model-question integrity, mock concept uniqueness, scoring and stored progress validation. `npm run build` produces the static bundle. Browser visual testing still requires a working Chromium installation; see `TEST_REPORT.md`.
+
+## Language and previous papers
+
+Navigation, buttons and study instructions are in English; Tamil subject material stays in Tamil. The Previous-Year page links the official 2024 Group IV Tamil booklet and final key, with a small verified answer reference. PDF links require internet; lessons, model questions and progress remain local.

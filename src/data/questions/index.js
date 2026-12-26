@@ -88,7 +88,7 @@ const variants=[
 ];
 const rotate=(items,n)=>[...items.slice(n),...items.slice(0,n)];
 const legacyBank=Object.entries(facts).flatMap(([unit,rows])=>rows.flatMap((row,n)=>variants.map((variant,v)=>({
- id:`${unit}-${n}-${v}`,conceptId:`${unit}-${n}`,unit,topicId:row[4],prompt:variant(row[0]),options:rotate([row[1],...row[2]],(n+v+unit.length)%4),answer:row[1],explanation:row[3],wrongReasons:Object.fromEntries(row[2].map(x=>[x,`“${x}” இந்த வினாவிற்கான சரியான பொருத்தம் அல்ல. ${row[3]}`])),difficulty:['basic','intermediate','advanced'][v],source:'model',sourceLabel:'உருவாக்கப்பட்ட மாதிரி வினா'
+ id:`${unit}-${n}-${v}`,conceptId:`${unit}-${n}`,unit,topicId:row[4],prompt:variant(row[0]),options:rotate([row[1],...row[2]],(n+v+unit.length)%4),answer:row[1],explanation:row[3],wrongReasons:Object.fromEntries(row[2].map(x=>[x,`“${x}” இந்த வினாவிற்கான சரியான பொருத்தம் அல்ல. ${row[3]}`])),difficulty:['basic','intermediate','advanced'][v],source:'model',sourceLabel:'Generated model question'
 }))));
 const practiceVariants=[
  left=>`பாட எடுத்துக்காட்டில் “${left}” எதனுடன் இணைக்கப்பட்டுள்ளது?`,
@@ -102,7 +102,7 @@ const compactBank=allTopics.flatMap(topic=>{
   const unitPairs=Object.entries(compactRows).filter(([key])=>key.startsWith(topic.unit+'-')).flatMap(([,r])=>r[3].map(x=>x.split('→').map(y=>y.trim())));
   const alternatives=[...new Set([...row[3].map(x=>x.split('→')[1]?.trim()),...unitPairs.map(pair=>pair[1])])].filter(x=>x&&x!==right).slice(0,3);
   if(alternatives.length<3)return [];
-  return practiceVariants.map((makePrompt,v)=>({id:`local-${topic.id}-${i}-${v}`,conceptId:`${topic.id}-example-${i}`,unit:topic.unit,topicId:topic.id,prompt:makePrompt(left),options:rotate([right,...alternatives],(i+v)%4),answer:right,explanation:`இந்தப் பாடத்தின் எடுத்துக்காட்டில் “${left} → ${right}”. ${row[2]}`,wrongReasons:Object.fromEntries(alternatives.map(x=>{const other=unitPairs.find(pair=>pair[1]===x);return [x,`“${x}” என்பது “${other?.[0]||'வேறு சொல்'}” என்ற இணைக்குக் கொடுக்கப்பட்ட விடை; “${left}”க்கு “${right}” பொருந்தும்.`]})),difficulty:['basic','intermediate','advanced'][v],source:'model',sourceLabel:'உருவாக்கப்பட்ட மாதிரி வினா'}));
+  return practiceVariants.map((makePrompt,v)=>({id:`local-${topic.id}-${i}-${v}`,conceptId:`${topic.id}-example-${i}`,unit:topic.unit,topicId:topic.id,prompt:makePrompt(left),options:rotate([right,...alternatives],(i+v)%4),answer:right,explanation:`இந்தப் பாடத்தின் எடுத்துக்காட்டில் “${left} → ${right}”. ${row[2]}`,wrongReasons:Object.fromEntries(alternatives.map(x=>{const other=unitPairs.find(pair=>pair[1]===x);return [x,`“${x}” என்பது “${other?.[0]||'வேறு சொல்'}” என்ற இணைக்குக் கொடுக்கப்பட்ட விடை; “${left}”க்கு “${right}” பொருந்தும்.`]})),difficulty:['basic','intermediate','advanced'][v],source:'model',sourceLabel:'Generated model question'}));
  });
 });
 export const questionBank=[...legacyBank,...compactBank];

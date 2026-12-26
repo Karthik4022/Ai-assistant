@@ -16,3 +16,5 @@ Consulted 26 December 2026. Every listed URL is a primary public institution sou
 | Tamil Virtual Academy: five epics | https://www.tamilvu.org/ta/courses-degree-p202-p2023-html-p20232a1-29156 | Five named epics | Public education source inspected |
 
 Verification means the cited *topic or outline* was inspected. It does not mean every newly written example and distractor has received independent subject-expert review. Official past-paper claims require year, paper, question number and final key before import.
+| TNPSC Group IV 2024 Tamil specimen booklet | https://tnpsc.gov.in/Tentative/Document/01_2024_GR_IV_GENERAL_TAMIL.pdf | CCSE4GT/2024 Version A questions 1–3 | Official booklet inspected 26 Dec 2026 |
+| TNPSC Group IV 2024 final answer key | https://tnpsc.gov.in/Document/Answerkeyfinalresult/01_2024_Final%20_Answer_Key_GT_GE.pdf | Subject Code 003, Version A, Q1=A Q2=B Q3=D | Official final key cross-checked 26 Dec 2026 |
