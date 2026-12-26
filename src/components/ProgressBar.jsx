@@ -1,0 +1,1 @@
+export default function ProgressBar({value=0,color='purple'}){return <div className="progress-track" role="progressbar" aria-valuenow={value} aria-valuemin="0" aria-valuemax="100"><span className={`progress-fill ${color}`} style={{width:`${Math.min(100,Math.max(0,value))}%`}}/></div>}

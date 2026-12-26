@@ -1,0 +1,1 @@
+export default function DashboardCard({icon,title,value,caption,color,onClick}){return <button className={`stat-card ${color}`} onClick={onClick}><span className="stat-icon">{icon}</span><span className="stat-value">{value}</span><strong>{title}</strong><small>{caption}</small></button>}

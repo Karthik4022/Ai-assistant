@@ -1,0 +1,2 @@
+import {Flame,Sparkles} from 'lucide-react';
+export default function Navbar({title,progress,slow,setSlow}){return <header className="topbar"><div><div className="eyebrow">TNPSC TAMIL MASTER ACADEMY</div><h1>{title}</h1></div><div className="top-actions"><button className={`slow-toggle ${slow?'on':''}`} onClick={()=>setSlow(!slow)} aria-pressed={slow}>🌱 மெதுவாகக் கற்போம் {slow?'ON':'OFF'}</button><div className="pill">🔥 {progress.streak} நாள்</div><div className="pill xp"><Sparkles size={17}/> {progress.xp} XP</div></div></header>}
